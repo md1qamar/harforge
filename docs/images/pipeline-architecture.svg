@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 470" width="1120" height="470" role="img" aria-label="harforge Deterministic Zero-LLM Reverse-Engineering Pipeline">
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#1b2330" stroke-width="0.7" />
+    </pattern>
+    <marker id="arrCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
+    </marker>
+    <marker id="arrEmerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399" />
+    </marker>
+    <marker id="arrViolet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa" />
+    </marker>
+  </defs>
+
+  <rect width="1120" height="470" rx="14" fill="#0b0f17" stroke="#232c3b" stroke-width="1.5" />
+  <rect width="1120" height="470" rx="14" fill="url(#grid)" opacity="0.55" />
+
+  <!-- Editorial Header -->
+  <text x="28" y="38" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="-0.01em">Deterministic Zero-LLM Reverse-Engineering Pipeline</text>
+  <text x="28" y="59" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="12">Multi-format traffic &amp; JS bundle extraction &#x2192; Noise drop &amp; redaction &#x2192; Schema &amp; flow inference &#x2192; Typed SDK, OpenAPI 3.1 &amp; replay suite</text>
+  <rect x="914" y="22" width="178" height="28" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1" />
+  <text x="1003" y="40" text-anchor="middle" fill="#34d399" font-family="SFMono-Regular, Consolas, Liberation Mono, Menlo, monospace" font-size="11" font-weight="700">100% LOCAL · ZERO API</text>
+
+  <!-- Column 1: Inputs -->
+  <text x="28" y="92" fill="#64748b" font-family="SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="0.06em">01 / MULTI-FORMAT INPUTS</text>
+
+  <rect x="28" y="104" width="232" height="86" rx="8" fill="#111827" stroke="#283548" stroke-width="1.2" />
+  <rect x="28" y="104" width="4" height="86" rx="2" fill="#38bdf8" />
+  <text x="44" y="126" fill="#f1f5f9" font-family="-apple-system, Segoe UI, sans-serif" font-size="13" font-weight="600">HAR 1.2 Captures</text>
+  <text x="248" y="126" text-anchor="end" fill="#38bdf8" font-family="SFMono-Regular, Consolas, monospace" font-size="10.5">har.ts</text>
+  <text x="44" y="147" fill="#94a3b8" font-family="-apple-system, Segoe UI, sans-serif" font-size="11.5">Decodes base64 payloads, form</text>
+  <text x="44" y="164" fill="#94a3b8" font-family="-apple-system, Segoe UI, sans-serif" font-size="11.5">params, headers &amp; timings</text>
+  <text x="44" y="182" fill="#64748b" font-family="SFMono-Regular, Consolas, monospace" font-size="10">*.har  log.entries[]</text>
+
+  <rect x="28" y="202" width="232" height="86" rx="8" fill="#111827" stroke="#283548" stroke-width="1.2" />
+  <rect x="28" y="202" width="4" height="86" rx="2" fill="#a78bfa" />
+  <text x="44" y="224" fill="#f1f5f9" font-family="-apple-system, Segoe UI, sans-serif" font-size="13" font-weight="600">cURL &amp; NDJSON</text>
+  <text x="248" y="224" text-anchor="end" fill="#a78bfa" font-family="SFMono-Regular, Consolas, monospace" font-size="10.5">curl.ts</text>
+  <text x="44" y="245" fill="#94a3b8" font-family="-apple-system, Segoe UI, sans-serif" font-size="11.5">Bash &amp; PowerShell continuations,</text>
+  <text x="44" y="262" fill="#94a3b8" font-family="-apple-system, Segoe UI, sans-serif" font-size="11.5">--json, -G, -b, -u, JSONL traces</text>
+  <text x="44" y="280" fill="#64748b" font-family="SFMono-Regular, Consolas, monospace" font-size="10">*.sh  *.curl  *.ndjson  *.jsonl</text>
+
+  <rect x="28" y="300" width="232" height="86" rx="8" fill="#111827" stroke="#283548" stroke-width="1.2" />
+  <rect x="28" y="300" width="4" height="86" rx="2" fill="#f59e0b" />
+  <text x="44" y="322" fill="#f1f5f9" font-family="-apple-system, Segoe UI, sans-serif" font-size="13" font-weight="600">JS / TS Bundle Scanner</text>
+  <text x="248" y="322" text-anchor="end" fill="#f59e0b" font-family="SFMono-Regular, Consolas, monospace" font-size="10.5">bundle.ts</text>
+  <text x="44" y="343" fill="#94a3b8" font-family="-apple-system, Segoe UI, sans-serif" font-size="11.5">Lexical scan for fetch(), axios,</text>
+  <text x="44" y="360" fill="#94a3b8" font-family="-apple-system, Segoe UI, sans-serif" font-size="11.5">XHR &amp; embedded GraphQL ops</text>
+  <text x="44" y="378" fill="#64748b" font-family="SFMono-Regular, Consolas, monospace" font-size="10">*.js  *.ts  *.tsx  *.mjs</text>
+
+  <rect x="28" y="398" width="232" height="44" rx="7" fill="#0f172a" stroke="#1e293b" stroke-width="1" />
+  <text x="44" y="424" fill="#cbd5e1" font-family="SFMono-Regular, Consolas, monospace" font-size="11">auto.ts · format sniffer</text>
+
+  <!-- Arrows Col 1 -> Col 2 -->
+  <path d="M 260 147 L 278 147 L 278 182 L 292 182" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#arrCyan)" />
+  <path d="M 260 245 L 278 245 L 278 196 L 292 196" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#arrCyan)" />
+  <path d="M 260 343 L 278 343 L 278 358 L 292 358" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#arrViolet)" />
+
+  <!-- Column 2: Filter & Redact -->
+  <text x="298" y="92" fill="#64748b" font-family="SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="0.06em">02 / FILTER &amp; REDACTION</text>
+
+  <rect x="298" y="104" width="236" height="164" rx="8" fill="#111827" stroke="#283548" stroke-width="1.2" />
+  <rect x="298" y="104" width="236" height="34" rx="8" fill="#172033" />
+  <rect x="298" y="128" width="236" height="10" fill="#172033" />
+  <text x="312" y="126" fill="#f8fafc" font-family="-apple-system, Segoe UI, sans-serif" font-size="13" font-weight="700">Noise &amp; Header Filter</text>
+  <text x="522" y="126" text-anchor="end" fill="#38bdf8" font-family="SFMono-Regular, Consolas, monospace" font-size="10.5">filter.ts</text>
+
+  <rect x="312" y="150" width="208" height="24" rx="4" fill="#181825" stroke="#334155" stroke-width="0.9" />
+  <text x="322" y="166" fill="#fca5a5" font-family="SFMono-Regular, Consolas, monospace" font-size="10.5">DROP</text>
+  <text x="360" y="166" fill="#cbd5e1" font-family="-apple-system, Segoe UI, sans-serif" font-size="11">JS/CSS/fonts/images &amp; maps</text>
+
+  <rect x="312" y="180" width="208" height="24" rx="4" fill="#181825" stroke="#334155" stroke-width="0.9" />
+  <text x="322" y="196" fill="#fca5a5" font-family="SFMono-Regular, Consolas, monospace" font-size="10.5">DROP</text>
+  <text x="360" y="196" fill="#cbd5e1" font-family="-apple-system, Segoe UI, sans-serif" font-size="11">GA, Sentry, Segment beacons</text>
+
+  <rect x="312" y="210" width="208" height="24" rx="4" fill="#181825" stroke="#334155" stroke-width="0.9" />
+  <text x="322" y="226" fill="#fca5a5" font-family="SFMono-Regular, Consolas, monospace" font-size="10.5">DROP</text>
+  <text x="360" y="226" fill="#cbd5e1" font-family="-apple-system, Segoe UI, sans-serif" font-size="11">OPTIONS &amp; HTML navigations</text>
+
+  <text x="312" y="254" fill="#64748b" font-family="SFMono-Regular, Consolas, monospace" font-size="10">Strips sec-ch-*, sec-fetch-*, UA</text>
+
+  <rect x="298" y="280" width="236" height="162" rx="8" fill="#111827" stroke="#164e3f" stroke-width="1.2" />
+  <rect x="298" y="280" width="236" height="34" rx="8" fill="#0d2620" />
+  <rect x="298" y="304" width="236" height="10" fill="#0d2620" />
+  <text x="312" y="302" fill="#f8fafc" font-family="-apple-system, Segoe UI, sans-serif" font-size="13" font-weight="700">Zero-Leak Redactor</text>
+  <text x="522" y="302" text-anchor="end" fill="#34d399" font-family="SFMono-Regular, Consolas, monospace" font-size="10.5">redact.ts</text>
+
+  <text x="312" y="332" fill="#6ee7b7" font-family="SFMono-Regular, Consolas, monospace" font-size="11">Bearer JWT &#x2192; &lt;REDACTED_JWT&gt;</text>
+  <text x="312" y="352" fill="#94a3b8" font-family="-apple-system, Segoe UI, sans-serif" font-size="11">Preserves non-secret JWT claim keys</text>
+  <text x="312" y="374" fill="#6ee7b7" font-family="SFMono-Regular, Consolas, monospace" font-size="11">Cookie / CSRF &#x2192; &lt;REDACTED&gt;</text>
+  <text x="312" y="394" fill="#94a3b8" font-family="-apple-system, Segoe UI, sans-serif" font-size="11">Masks x-api-key, ?token=, passwords</text>
+  <text x="312" y="422" fill="#34d399" font-family="SFMono-Regular, Consolas, monospace" font-size="10.5">0 live secrets written to disk</text>
+
+  <!-- Arrows Col 2 -> Col 3 -->
+  <path d="M 534 186 L 552 186 L 552 248 L 566 248" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#arrCyan)" />
+  <path d="M 534 360 L 552 360 L 552 288 L 566 288" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#arrEmerald)" />
+
+  <!-- Column 3: Analyzer & Schema -->
+  <text x="572" y="92" fill="#64748b" font-family="SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="0.06em">03 / INFER &amp; CORRELATE</text>
+
+  <rect x="572" y="104" width="244" height="338" rx="8" fill="#111827" stroke="#334155" stroke-width="1.3" />
+  <rect x="572" y="104" width="244" height="36" rx="8" fill="#172033" />
+  <rect x="572" y="130" width="244" height="10" fill="#172033" />
+  <text x="586" y="127" fill="#f8fafc" font-family="-apple-system, Segoe UI, sans-serif" font-size="13" font-weight="700">Schema &amp; Flow Engine</text>
+  <text x="804" y="127" text-anchor="end" fill="#38bdf8" font-family="SFMono-Regular, Consolas, monospace" font-size="10.5">analyzer.ts</text>
+
+  <rect x="586" y="152" width="216" height="40" rx="5" fill="#0f172a" stroke="#1e293b" stroke-width="1" />
+  <text x="596" y="168" fill="#38bdf8" font-family="SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700">Path Param Clustering</text>
+  <text x="596" y="184" fill="#94a3b8" font-family="SFMono-Regular, Consolas, monospace" font-size="10">/orders/ord_1004 &#x2192; /{orderId}</text>
+
+  <rect x="586" y="198" width="216" height="40" rx="5" fill="#0f172a" stroke="#1e293b" stroke-width="1" />
+  <text x="596" y="214" fill="#a78bfa" font-family="SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700">GraphQL Operation Split</text>
+  <text x="596" y="230" fill="#94a3b8" font-family="SFMono-Regular, Consolas, monospace" font-size="10">POST /graphql &#x2192; operationName</text>
+
+  <rect x="586" y="244" width="216" height="40" rx="5" fill="#0f172a" stroke="#1e293b" stroke-width="1" />
+  <text x="596" y="260" fill="#34d399" font-family="SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700">TypeNode Schema Merge</text>
+  <text x="596" y="276" fill="#94a3b8" font-family="SFMono-Regular, Consolas, monospace" font-size="10">optionality, nullability, enums</text>
+
+  <rect x="586" y="290" width="216" height="40" rx="5" fill="#0f172a" stroke="#1e293b" stroke-width="1" />
+  <text x="596" y="306" fill="#fbbf24" font-family="SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700">Token Flow Correlation</text>
+  <text x="596" y="322" fill="#94a3b8" font-family="SFMono-Regular, Consolas, monospace" font-size="10">login &#x2192; JWT / XSRF &#x2192; endpoints</text>
+
+  <rect x="586" y="336" width="216" height="40" rx="5" fill="#0f172a" stroke="#1e293b" stroke-width="1" />
+  <text x="596" y="352" fill="#38bdf8" font-family="SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700">Pagination &amp; Rate Limits</text>
+  <text x="596" y="368" fill="#94a3b8" font-family="SFMono-Regular, Consolas, monospace" font-size="10">cursor / page / Link, 429 Retry</text>
+
+  <rect x="586" y="382" width="216" height="44" rx="5" fill="#19160d" stroke="#78350f" stroke-width="1" />
+  <text x="596" y="399" fill="#fcd34d" font-family="SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700">Static Bundle Coverage</text>
+  <text x="596" y="415" fill="#cbd5e1" font-family="SFMono-Regular, Consolas, monospace" font-size="10">Surfaces unexercised JS routes</text>
+
+  <!-- Arrows Col 3 -> Col 4 -->
+  <path d="M 816 205 L 844 205" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#arrEmerald)" />
+  <path d="M 816 368 L 844 368" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#arrCyan)" />
+
+  <!-- Column 4: Outputs & Verification -->
+  <text x="850" y="92" fill="#64748b" font-family="SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="700" letter-spacing="0.06em">04 / ARTIFACTS &amp; GATES</text>
+
+  <rect x="850" y="104" width="242" height="194" rx="8" fill="#111827" stroke="#065f46" stroke-width="1.3" />
+  <rect x="850" y="104" width="242" height="34" rx="8" fill="#0d221c" />
+  <rect x="850" y="128" width="242" height="10" fill="#0d221c" />
+  <text x="864" y="126" fill="#f8fafc" font-family="-apple-system, Segoe UI, sans-serif" font-size="13" font-weight="700">8 Generated Artifacts</text>
+  <text x="1080" y="126" text-anchor="end" fill="#34d399" font-family="SFMono-Regular, Consolas, monospace" font-size="10.5">forge.ts</text>
+
+  <text x="864" y="158" fill="#38bdf8" font-family="SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700">openapi.json</text>
+  <text x="974" y="158" fill="#94a3b8" font-family="-apple-system, Segoe UI, sans-serif" font-size="11">OpenAPI 3.1.0 spec</text>
+
+  <text x="864" y="180" fill="#a78bfa" font-family="SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700">client.ts / .mjs</text>
+  <text x="974" y="180" fill="#94a3b8" font-family="-apple-system, Segoe UI, sans-serif" font-size="11">Zero-dep typed SDK</text>
+
+  <text x="864" y="202" fill="#a78bfa" font-family="SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700">types.ts</text>
+  <text x="974" y="202" fill="#94a3b8" font-family="-apple-system, Segoe UI, sans-serif" font-size="11">Strict TS interfaces</text>
+
+  <text x="864" y="224" fill="#34d399" font-family="SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700">SKILL.md</text>
+  <text x="974" y="224" fill="#94a3b8" font-family="-apple-system, Segoe UI, sans-serif" font-size="11">Agent skill &amp; auth flow</text>
+
+  <text x="864" y="246" fill="#fbbf24" font-family="SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700">fixtures.json</text>
+  <text x="974" y="246" fill="#94a3b8" font-family="-apple-system, Segoe UI, sans-serif" font-size="11">Sanitized HTTP traces</text>
+
+  <text x="864" y="268" fill="#fbbf24" font-family="SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700">*.contract.test</text>
+  <text x="974" y="268" fill="#94a3b8" font-family="-apple-system, Segoe UI, sans-serif" font-size="11">Offline node:test suite</text>
+
+  <text x="864" y="288" fill="#64748b" font-family="SFMono-Regular, Consolas, monospace" font-size="10">+ harforge-model.json intermediate IR</text>
+
+  <rect x="850" y="310" width="242" height="132" rx="8" fill="#111827" stroke="#1e3a8a" stroke-width="1.3" />
+  <rect x="850" y="310" width="242" height="34" rx="8" fill="#111c38" />
+  <rect x="850" y="334" width="242" height="10" fill="#111c38" />
+  <text x="864" y="332" fill="#f8fafc" font-family="-apple-system, Segoe UI, sans-serif" font-size="13" font-weight="700">Verify &amp; Drift Gate</text>
+  <text x="1080" y="332" text-anchor="end" fill="#38bdf8" font-family="SFMono-Regular, Consolas, monospace" font-size="10.5">verify / diff</text>
+
+  <text x="864" y="362" fill="#34d399" font-family="SFMono-Regular, Consolas, monospace" font-size="11">&#x2713; OpenAPI 3.1 $ref &amp; param check</text>
+  <text x="864" y="382" fill="#34d399" font-family="SFMono-Regular, Consolas, monospace" font-size="11">&#x2713; tsc --strict compile check</text>
+  <text x="864" y="402" fill="#34d399" font-family="SFMono-Regular, Consolas, monospace" font-size="11">&#x2713; Local node:http replay test</text>
+  <text x="864" y="424" fill="#cbd5e1" font-family="SFMono-Regular, Consolas, monospace" font-size="10.5">diff --fail-on-breaking CI exit 1</text>
+</svg>

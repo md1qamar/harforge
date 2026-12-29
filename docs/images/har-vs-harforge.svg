@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 410" width="1120" height="410" role="img" aria-label="Raw HAR Capture vs harforge Distilled SDK Output">
+  <defs>
+    <pattern id="grid2" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#1b2330" stroke-width="0.7" />
+    </pattern>
+    <marker id="arrEmerald2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399" />
+    </marker>
+  </defs>
+
+  <rect width="1120" height="410" rx="14" fill="#0b0f17" stroke="#232c3b" stroke-width="1.5" />
+  <rect width="1120" height="410" rx="14" fill="url(#grid2)" opacity="0.55" />
+
+  <text x="28" y="36" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="17" font-weight="700">Why Not Paste Raw HAR Into an Agent? — Before vs. After harforge</text>
+  <text x="28" y="56" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="12">Measured on the built-in offline demo trace (node dist/cli.js demo): 76.2% payload compression with zero secret leaks</text>
+
+  <!-- Left Panel: Raw HAR -->
+  <rect x="28" y="76" width="474" height="306" rx="10" fill="#111827" stroke="#7f1d1d" stroke-width="1.3" />
+  <rect x="28" y="76" width="474" height="42" rx="10" fill="#231218" />
+  <rect x="28" y="106" width="474" height="12" fill="#231218" />
+  <text x="44" y="102" fill="#fecaca" font-family="-apple-system, Segoe UI, sans-serif" font-size="13.5" font-weight="700">RAW CAPTURE (capture.har + frontend.js)</text>
+  <rect x="366" y="85" width="122" height="24" rx="5" fill="#450a0a" stroke="#dc2626" stroke-width="1" />
+  <text x="427" y="101" text-anchor="middle" fill="#fca5a5" font-family="SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700">11,323 B · ~2.8k tok</text>
+
+  <!-- Raw entries -->
+  <rect x="44" y="132" width="442" height="32" rx="5" fill="#1a1218" stroke="#3f1d28" stroke-width="1" />
+  <text x="54" y="152" fill="#f87171" font-family="SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="700">[STATIC]</text>
+  <text x="124" y="152" fill="#cbd5e1" font-family="SFMono-Regular, Consolas, monospace" font-size="11">GET /static/chunks/app.js (bundle noise)</text>
+
+  <rect x="44" y="170" width="442" height="32" rx="5" fill="#1a1218" stroke="#3f1d28" stroke-width="1" />
+  <text x="54" y="190" fill="#f87171" font-family="SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="700">[BEACON]</text>
+  <text x="124" y="190" fill="#cbd5e1" font-family="SFMono-Regular, Consolas, monospace" font-size="11">POST google-analytics.com/g/collect</text>
+
+  <rect x="44" y="208" width="442" height="32" rx="5" fill="#1a1218" stroke="#3f1d28" stroke-width="1" />
+  <text x="54" y="228" fill="#fb923c" font-family="SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="700">[CORS]</text>
+  <text x="124" y="228" fill="#cbd5e1" font-family="SFMono-Regular, Consolas, monospace" font-size="11">OPTIONS /v1/orders + sec-fetch-* bloat</text>
+
+  <rect x="44" y="246" width="442" height="32" rx="5" fill="#231116" stroke="#991b1b" stroke-width="1" />
+  <text x="54" y="266" fill="#fda4af" font-family="SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="700">[LEAK!]</text>
+  <text x="124" y="266" fill="#fecdd3" font-family="SFMono-Regular, Consolas, monospace" font-size="11">Bearer eyJhbGci... + password + XSRF</text>
+
+  <rect x="44" y="284" width="442" height="32" rx="5" fill="#1f1710" stroke="#78350f" stroke-width="1" />
+  <text x="54" y="304" fill="#fbbf24" font-family="SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="700">[DRIFT]</text>
+  <text x="124" y="304" fill="#fde68a" font-family="SFMono-Regular, Consolas, monospace" font-size="11">Hardcoded /orders/ord_1004, GQL collides</text>
+
+  <rect x="44" y="322" width="442" height="44" rx="5" fill="#19160d" stroke="#78350f" stroke-width="1" />
+  <text x="54" y="341" fill="#fbbf24" font-family="SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="700">[BLIND]</text>
+  <text x="124" y="341" fill="#cbd5e1" font-family="-apple-system, Segoe UI, sans-serif" font-size="11">No types, no OpenAPI, no replay tests,</text>
+  <text x="124" y="357" fill="#cbd5e1" font-family="-apple-system, Segoe UI, sans-serif" font-size="11">misses unvisited /refund route in bundle</text>
+
+  <!-- Center Transition -->
+  <line x1="510" y1="229" x2="606" y2="229" stroke="#34d399" stroke-width="2.2" marker-end="url(#arrEmerald2)" />
+  <rect x="518" y="196" width="84" height="30" rx="15" fill="#064e3b" stroke="#10b981" stroke-width="1.2" />
+  <text x="560" y="215" text-anchor="middle" fill="#6ee7b7" font-family="SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700">-76.2%</text>
+  <text x="560" y="250" text-anchor="middle" fill="#94a3b8" font-family="SFMono-Regular, Consolas, monospace" font-size="10">ZERO LLM</text>
+
+  <!-- Right Panel: Distilled SDK -->
+  <rect x="618" y="76" width="474" height="306" rx="10" fill="#111827" stroke="#065f46" stroke-width="1.3" />
+  <rect x="618" y="76" width="474" height="42" rx="10" fill="#0d221c" />
+  <rect x="618" y="106" width="474" height="12" fill="#0d221c" />
+  <text x="634" y="102" fill="#a7f3d0" font-family="-apple-system, Segoe UI, sans-serif" font-size="13.5" font-weight="700">HARFORGE OUTPUT (ShopClient SDK + Spec)</text>
+  <rect x="960" y="85" width="118" height="24" rx="5" fill="#064e3b" stroke="#10b981" stroke-width="1" />
+  <text x="1019" y="101" text-anchor="middle" fill="#6ee7b7" font-family="SFMono-Regular, Consolas, monospace" font-size="11" font-weight="700">2,698 B · ~675 tok</text>
+
+  <rect x="634" y="132" width="442" height="32" rx="5" fill="#0d1b1e" stroke="#1e3a5f" stroke-width="1" />
+  <text x="644" y="152" fill="#38bdf8" font-family="SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="700">[DISTILL]</text>
+  <text x="722" y="152" fill="#e2e8f0" font-family="SFMono-Regular, Consolas, monospace" font-size="11">9 raw &#x2192; 6 API calls (3 noise dropped)</text>
+
+  <rect x="634" y="170" width="442" height="32" rx="5" fill="#0d221c" stroke="#065f46" stroke-width="1" />
+  <text x="644" y="190" fill="#34d399" font-family="SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="700">[REDACT]</text>
+  <text x="722" y="190" fill="#a7f3d0" font-family="SFMono-Regular, Consolas, monospace" font-size="11">9 secrets masked &#x2192; env var injection</text>
+
+  <rect x="634" y="208" width="442" height="32" rx="5" fill="#15162a" stroke="#4338ca" stroke-width="1" />
+  <text x="644" y="228" fill="#a78bfa" font-family="SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="700">[CLUSTER]</text>
+  <text x="722" y="228" fill="#e2e8f0" font-family="SFMono-Regular, Consolas, monospace" font-size="11">/orders/{orderId} + GraphQL::GetProfile</text>
+
+  <rect x="634" y="246" width="442" height="32" rx="5" fill="#0f172a" stroke="#1e293b" stroke-width="1" />
+  <text x="644" y="266" fill="#38bdf8" font-family="SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="700">[FLOW]</text>
+  <text x="722" y="266" fill="#cbd5e1" font-family="SFMono-Regular, Consolas, monospace" font-size="11">5 edges: login &#x2192; Bearer + X-CSRF-Token</text>
+
+  <rect x="634" y="284" width="442" height="32" rx="5" fill="#19160d" stroke="#854d0e" stroke-width="1" />
+  <text x="644" y="304" fill="#fbbf24" font-family="SFMono-Regular, Consolas, monospace" font-size="10.5" font-weight="700">[BUNDLE]</text>
+  <text x="722" y="304" fill="#fde68a" font-family="SFMono-Regular, Consolas, monospace" font-size="11">Surfaced POST /v1/orders/{orderId}/refund</text>
+
+  <rect x="634" y="322" width="442" height="44" rx="5" fill="#082a1e" stroke="#10b981" stroke-width="1.2" />
+  <text x="644" y="348" fill="#34d399" font-family="SFMono-Regular, Consolas, monospace" font-size="11.5" font-weight="700">&#x2713; VERIFIED</text>
+  <text x="734" y="348" fill="#ecfdf5" font-family="SFMono-Regular, Consolas, monospace" font-size="11">OpenAPI=valid | Fixtures=6/6 | TS=clean</text>
+</svg>
